@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060709">
+<meta name="description" content="Build a workflow between your apps. Try a refund approval, follow the branching logic and see how every step is recorded in this interactive Voltpath demo.">
+<title>Voltpath — Workflow automation</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="light.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas id="glow"></canvas><canvas id="ribbon"></canvas></div>
+<div class="intro" aria-hidden="true"><img src="mark.svg" alt=""></div>
+<header>
+ <div class="wrap nav">
+  <a href="#product" class="brand"><img src="mark.svg" alt="">Voltpath</a>
+  <nav id="links"><a href="#product">Product</a><a href="#how">How it works</a><a href="#customers">Customers</a><a href="#pricing">Pricing</a></nav>
+  <div class="actions"><button id="motion" aria-label="Pause animations" title="Pause animations"><i></i><span>Motion on</span></button><button data-open>Start free</button><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"></button></div>
+ </div>
+</header>
+<main>
+<section class="wrap hero" id="product">
+ <div class="copy">
+  <span class="tag"><i></i>open beta / workflow studio</span>
+  <h1>The handoffs run<br><em>themselves.</em></h1>
+  <p>Voltpath runs the steps between your apps and only asks for a person when a decision matters.</p>
+  <div class="buttons"><button data-open>Start free <span>↗</span></button><button id="watch" class="soft"><svg width="13" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1 13 7 3 13Z"/></svg>Watch a run</button></div>
+  <small>Live demo &nbsp;/&nbsp; no card &nbsp;/&nbsp; no sign-up</small>
+ </div>
+ <div class="board glass" id="board">
+  <div class="boardtop"><b>Refunds over $5,000</b><small>3 steps / 1 branch</small><small id="state"><i></i>running</small></div>
+  <div class="diagram">
+   <div class="toolbar"><button id="rerun" title="Run example again" aria-label="Run example again">↻</button><button data-open title="Edit refund" aria-label="Edit refund">+</button></div>
+   <small class="zoom">100%</small>
+   <svg class="edges" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+    <path id="route1" d="M86 150 C138 150 119 87 172 87 H310 C356 87 344 150 389 150"/>
+    <path id="route2" d="M86 150 C138 150 119 213 172 213 H310 C356 213 344 150 389 150"/>
+    <use href="#route1" class="spark"/><use href="#route2" class="spark"/>
+   </svg>
+   <span class="flag yes">true</span><span class="flag no">false</span>
+   <button class="node source" data-open><strong>Refund created</strong><small><span class="icon stripe">s</span>Stripe</small></button>
+   <button class="node upper" data-open><strong>Over $5,000?</strong><small><span class="icon split">⑂</span>Condition</small></button>
+   <button class="node lower" data-open><strong>Log refund</strong><small><span class="icon db">▤</span>Postgres</small></button>
+   <button class="node finish" data-open><strong>Ask finance</strong><small><span class="icon slack">✳</span>Slack</small></button>
+  </div>
+  <div class="log"><small>Recent runs</small><div id="runs"></div></div>
+ </div>
+</section>
+<section class="wrap" id="how">
+ <div class="title reveal"><div><small class="eyebrow">How it works</small><h2>Most of a process is <em>glue.</em></h2></div><p>Copy a total. Check a limit. Chase an approval. Connect the steps once and keep control of the exceptions.</p></div>
+ <article class="row reveal">
+  <div><small>01 / LOGIC</small><h3>One canvas, every branch</h3><p>Trace a refund from the first event to the last step. See which rule ran and how long it took.</p></div>
+  <div class="glass trace"><small>Run #1902 <span>129 ms</span></small>
+   <div>Read refund<b style="--x:0%;--w:51%"></b>66 ms</div><div>Check amount<b style="--x:51%;--w:10%"></b>13 ms</div><div>Route to team<b style="--x:61%;--w:17%"></b>22 ms</div><div>Ask finance<b style="--x:78%;--w:22%"></b>28 ms</div>
+  </div>
+ </article>
+ <article class="row reverse reveal">
+  <div><small>02 / APPROVALS</small><h3>Meet the team where they are</h3><p>Send an exception to the finance channel. Try approving or declining this sample request to see what happens next.</p></div>
+  <div class="glass message"><small># finance <span>Today</span></small>
+   <div class="bubble"><img src="mark.svg" alt=""><div><b>Voltpath</b><small>APP</small><p aria-live="polite" id="decision">A $6,450 refund for order #1082 needs your approval.</p><div id="answer"><button>Approve</button><button class="soft">Decline</button></div></div></div>
+  </div>
+ </article>
+ <article class="row reveal">
+  <div><small>03 / HISTORY</small><h3>Every run leaves a record</h3><p>See when requests peak during the week. Point to any day to inspect its run count.</p></div>
+  <div class="glass history"><small>Runs by weekday <span id="volume">Weekly total</span></small><div id="columns"></div></div>
+ </article>
+</section>
+<div id="interlude"><div class="pin"><div class="tile">
+ <img alt="" src="mark.svg"><h2>The best workflow is the one<br>you <em>forget about.</em></h2><button class="dark" data-open>Build a workflow ↗</button>
+</div></div></div>
+<section class="wrap" id="runtime">
+ <div class="title reveal"><div><small class="eyebrow">Reliability</small><h2>Quietly <em>dependable.</em></h2></div><p>Choose where your data lives. Keep your apps connected even when one of them needs a second try.</p></div>
+ <div class="duo reveal">
+  <article class="glass"><h3>One runtime, every app</h3><p>Bring payments, approvals and storage into a single workflow.</p>
+   <div class="hub"><span>Stripe</span><span>Postgres</span><span>Slack</span><span>HubSpot</span><img src="mark.svg" alt="Voltpath"></div>
+  </article>
+  <article class="glass"><h3>Run close to your data</h3><p>Pick a region for your sample workflow. Compare simulated response times.</p>
+   <div id="regions"><button aria-pressed="true">Frankfurt<b style="--w:44%"></b>44 ms</button><button aria-pressed="false">Virginia<b style="--w:81%"></b>81 ms</button><button aria-pressed="false">Sydney<b style="--w:69%"></b>69 ms</button></div>
+  </article>
+ </div>
+</section>
+<section class="wrap" id="customers">
+ <div class="title reveal"><div><small class="eyebrow">Customer scenarios</small><h2>A week <em>in numbers.</em></h2></div><p>Three sample teams, seven days of activity. See what changes when routine work runs in the background.</p></div>
+ <div class="metrics reveal">
+  <article><small>Operations / runs</small><h3 data-total="36931">36,931</h3><svg viewBox="0 0 300 80" role="img" aria-label="Rising workflow activity"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#ddff36" stop-opacity=".42"/><stop offset="1" stop-color="#ddff36" stop-opacity="0"/></linearGradient></defs><path d="M0 68L27 60 42 62 60 50 75 56 104 53 129 34 148 39 165 30 184 34 215 17 228 21 255 14 267 17 300 4V80H0" fill="url(#area)"/><path d="M0 68L27 60 42 62 60 50 75 56 104 53 129 34 148 39 165 30 184 34 215 17 228 21 255 14 267 17 300 4" fill="none" stroke="#ddff36" stroke-width="2"/></svg><p>Orders synced from checkout to the warehouse without a manual export.</p></article>
+  <article><small>Finance / hours saved</small><h3 data-total="15">15</h3><div id="histogram"></div><p>Time recovered by matching invoices to payment records automatically.</p></article>
+  <article><small>Support / resolved automatically</small><h3 data-total="73" data-unit="%">73%</h3><div class="meter"><b style="--w:73%"></b></div><p>Refunds under the team limit that cleared without waiting for a review.</p></article>
+ </div>
+</section>
+<section class="wrap" id="pricing">
+ <div class="title reveal"><div><small class="eyebrow">Pricing</small><h2>One price for <em>the whole team.</em></h2></div><p>Choose a monthly run count to find the smallest plan that covers it. Add as many teammates as you need.</p></div>
+ <div class="estimate glass reveal">
+  <div><label for="amount">How many runs do you expect a month?</label><output for="amount"></output><input type="range" id="amount" min="0" max="200" value="90" step="1"><small>3,000<span>200,000</span></small></div>
+  <div aria-live="polite"><small id="recommend"></small><h3 id="cost"></h3><button data-open>Start free ↗</button></div>
+ </div>
+ <div class="plans reveal"></div>
+</section>
+</main>
+<footer class="wrap">
+ <div class="duo reveal"><div class="glass"><a href="#product" class="brand"><img alt="" src="mark.svg">Voltpath</a><h3>Automation for the work<br>between your apps.</h3><button id="replay" class="soft">↻ &nbsp; Replay intro</button></div>
+ <div class="lime"><h2>Pick a task to <em>automate.</em></h2><label for="task">Try a sample workflow</label><div><select id="task"><option>Review refunds</option><option>Route new leads</option><option>Approve expenses</option></select><button class="dark" data-open>Start free ↗</button></div></div></div>
+ <div class="foot"><small>© 2026 Voltpath &nbsp; / &nbsp; Interactive concept</small><a href="#how">How it works</a><a href="#runtime">Reliability</a><a href="#pricing">Pricing</a><a href="#product">Back to top ↑</a></div>
+</footer>
+<dialog aria-labelledby="dialogTitle">
+ <button class="close" aria-label="Close">×</button><small class="eyebrow">Voltpath / sandbox</small><h2 id="dialogTitle">Try a <em>workflow.</em></h2>
+ <form>
+ <label for="example">Workflow</label><select id="example"></select>
+ <label for="value" id="valueLabel">Refund amount ($)</label>
+ <input id="value" type="number" required min="1" max="10000000" step="1" value="6450">
+ <p id="rule"></p><button type="submit">Run workflow ↗</button>
+ </form>
+ <div id="results" hidden><ol aria-live="polite"></ol><button id="again">Try another run</button></div>
+ <small id="note">Local simulation. No account or real transactions.</small>
+</dialog>
+</body></html>
