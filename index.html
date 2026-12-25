@@ -7,9 +7,9 @@
 <meta name="description" content="Build a workflow between your apps. Try a refund approval, follow the branching logic and see how every step is recorded in this interactive Voltpath demo.">
 <title>Voltpath — Workflow automation</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script src="light.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="light.js?v=3" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <div id="sky" aria-hidden="true"><canvas id="glow"></canvas><canvas id="ribbon"></canvas></div>
@@ -25,7 +25,7 @@
 <section class="wrap hero" id="product">
  <div class="copy">
   <span class="tag"><i></i>open beta / workflow studio</span>
-  <h1>The handoffs run<br><em>themselves.</em></h1>
+  <h1><span><span>The handoffs run</span></span> <span><em>themselves.</em></span></h1>
   <p>Voltpath runs the steps between your apps and only asks for a person when a decision matters.</p>
   <div class="buttons"><button data-open>Start free <span>↗</span></button><button id="watch" class="soft"><svg width="13" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M3 1 13 7 3 13Z"/></svg>Watch a run</button></div>
   <small>Live demo &nbsp;/&nbsp; no card &nbsp;/&nbsp; no sign-up</small>
@@ -38,7 +38,11 @@
    <svg class="edges" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
     <path id="route1" d="M86 150 C138 150 119 87 172 87 H310 C356 87 344 150 389 150"/>
     <path id="route2" d="M86 150 C138 150 119 213 172 213 H310 C356 213 344 150 389 150"/>
-    <use href="#route1" class="spark"/><use href="#route2" class="spark"/>
+    <g class="spark">
+     <path pathLength="100" d="M86 150 C138 150 119 87 172 87"/>
+     <path pathLength="100" d="M86 150 C138 150 119 213 172 213"/>
+     <path pathLength="100" d="M310 87 C356 87 344 150 389 150"/>
+    </g>
    </svg>
    <span class="flag yes">true</span><span class="flag no">false</span>
    <button class="node source" data-open><strong>Refund created</strong><small><span class="icon stripe">s</span>Stripe</small></button>
@@ -68,7 +72,7 @@
   <div class="glass history"><small>Runs by weekday <span id="volume">Weekly total</span></small><div id="columns"></div></div>
  </article>
 </section>
-<div id="interlude"><div class="pin"><div class="tile">
+<div id="interlude"><div class="pin"><div class="tile"><div class="echo" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
  <img alt="" src="mark.svg"><h2>The best workflow is the one<br>you <em>forget about.</em></h2><button class="dark" data-open>Build a workflow ↗</button>
 </div></div></div>
 <section class="wrap" id="runtime">
