@@ -1,15 +1,22 @@
-# Voltpath
+<h1 align="center">Voltpath</h1>
 
-[Open the live demo](https://djordje3002.github.io/Voltpath/) · [Try the pricing calculator](https://djordje3002.github.io/Voltpath/#pricing)
+<p align="center">Change a refund by one dollar and watch the workflow take a different route.</p>
 
-An interactive landing page for a fictional workflow automation tool. A ribbon of lime and blue light moves behind the interface as you scroll. The opening mark glides into the navigation and returns midway through the page as an expanding panel with rippling outlines.
+<p align="center"><a href="https://djordje3002.github.io/Voltpath/"><strong>Watch a run ↗</strong></a> &nbsp; · &nbsp; <a href="https://djordje3002.github.io/Voltpath/#pricing">Try the pricing calculator</a> &nbsp; · &nbsp; WebGL · Canvas 2D · SVG</p>
 
-## Try it
+[![A $5,000 Stripe refund goes straight to the Postgres log. A $5,001 refund goes to finance in Slack.](./refund-flow.svg)](https://djordje3002.github.io/Voltpath/)
 
-- Choose **Watch a run** to follow a sample refund. Try another amount to change the route. A refund of $5,000 goes straight to the log. A refund of $5,001 goes to finance.
-- Approve or decline the example in the finance channel, inspect daily volume and select a runtime region.
-- Adjust the monthly run estimate to compare three plans. Start a local simulation from any plan or choose another example in the footer.
-- Use the motion switch in the header to pause the light field, or replay the opening from the footer.
+## Test the boundary
+
+Choose **Watch a run** and enter **$5,000**. The refund goes straight to the log. Run it again with **$5,001** and approve or decline the request in the simulated finance channel.
+
+## Motion and interaction
+
+A ribbon of lime and blue light moves behind the interface as you scroll. The opening mark glides into the navigation and returns midway through the page as a panel with rippling outlines.
+
+- Inspect the daily volume chart and choose a runtime region.
+- Adjust the monthly run estimate to compare three plans. Start a simulation from any plan or choose another example in the footer.
+- Pause the light field with the motion switch in the header or replay the opening from the footer.
 
 ## How it works
 
@@ -36,3 +43,5 @@ GitHub Pages serves the root of the main branch.
 ## Scope
 
 This is a front-end concept. Workflows, metrics, prices and latency values are illustrative. All interactions run in memory. No accounts are created, payments processed or messages sent.
+
+[Open Voltpath ↗](https://djordje3002.github.io/Voltpath/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title desc">
+<title id="title">Voltpath refund workflow</title><desc id="desc">A Stripe refund at or below 5,000 dollars is logged directly to Postgres. Higher amounts require a finance decision in Slack.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111732"/><stop offset="1" stop-color="#060914"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b7c5fc" opacity=".16"/></pattern>
+</defs>
+<rect width="1280" height="540" rx="25" fill="url(#bg)"/><rect width="1280" height="540" rx="25" fill="url(#dots)"/>
+<g fill="none" stroke-width="1.4" opacity=".25">
+<path stroke="#7384ff" d="M-40 482 Q 260 336 642 516 T 1370 379"/>
+<path stroke="#7384ff" d="M-40 486 Q 260 344 642 518 T 1370 386"/>
+<path stroke="#7384ff" d="M-40 490 Q 260 352 642 520 T 1370 393"/>
+<path stroke="#7384ff" d="M-40 494 Q 260 360 642 522 T 1370 400"/>
+<path stroke="#7384ff" d="M-40 498 Q 260 368 642 524 T 1370 407"/>
+<path stroke="#7384ff" d="M-40 502 Q 260 376 642 526 T 1370 414"/>
+<path stroke="#7384ff" d="M-40 506 Q 260 384 642 528 T 1370 421"/>
+<path stroke="#7384ff" d="M-40 510 Q 260 392 642 530 T 1370 428"/>
+<path stroke="#7384ff" d="M-40 514 Q 260 400 642 532 T 1370 435"/>
+<path stroke="#7384ff" d="M-40 518 Q 260 408 642 534 T 1370 442"/>
+<path stroke="#7384ff" d="M-40 522 Q 260 416 642 536 T 1370 449"/>
+<path stroke="#7384ff" d="M-40 526 Q 260 424 642 538 T 1370 456"/>
+<path stroke="#ddff36" d="M-40 530 Q 260 432 642 540 T 1370 463"/>
+<path stroke="#ddff36" d="M-40 534 Q 260 440 642 542 T 1370 470"/>
+<path stroke="#ddff36" d="M-40 538 Q 260 448 642 544 T 1370 477"/>
+<path stroke="#ddff36" d="M-40 542 Q 260 456 642 546 T 1370 484"/>
+<path stroke="#ddff36" d="M-40 546 Q 260 464 642 548 T 1370 491"/>
+<path stroke="#ddff36" d="M-40 550 Q 260 472 642 550 T 1370 498"/>
+<path stroke="#ddff36" d="M-40 554 Q 260 480 642 552 T 1370 505"/>
+<path stroke="#ddff36" d="M-40 558 Q 260 488 642 554 T 1370 512"/>
+<path stroke="#ddff36" d="M-40 562 Q 260 496 642 556 T 1370 519"/>
+<path stroke="#ddff36" d="M-40 566 Q 260 504 642 558 T 1370 526"/>
+<path stroke="#ddff36" d="M-40 570 Q 260 512 642 560 T 1370 533"/>
+<path stroke="#ddff36" d="M-40 574 Q 260 520 642 562 T 1370 540"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f6f9ff">
+<g transform="translate(66,50) scale(1.2)"><rect width="40" height="40" rx="12" fill="#ddff36"/><path fill="#101206" d="M6 11h7l5 8-3.5 6zm12 0h7l6 9-7 10h-7l7-10z"/></g>
+<text x="131" y="86" font-size="36" font-weight="bold">Voltpath</text><text x="1210" y="82" text-anchor="end" font-size="17" letter-spacing="3" fill="#c3cee6">WORKFLOW   /   REFUNDS</text>
+<g stroke-width="4" fill="none"><path d="M320 279H406" stroke="#939fff"/><path d="M668 279C765 279 735 186 842 186H928" stroke="#ddff36"/><path d="M668 279C765 279 735 372 842 372H928" stroke="#8196ff"/></g>
+<g stroke-width="2" fill="#151d36"><rect x="66" y="219" width="254" height="120" rx="20" stroke="#48527d"/><rect x="406" y="219" width="262" height="120" rx="20" stroke="#8795c6"/><rect x="928" y="126" width="284" height="120" rx="20" stroke="#ddff36"/><rect x="928" y="312" width="284" height="120" rx="20" stroke="#8196ff"/></g>
+<g font-size="18" letter-spacing="2" fill="#c1c9e8"><text x="94" y="262">01   /   STRIPE</text><text x="434" y="262">02   /   RULE</text><text x="957" y="169" fill="#ddff36">03   /   POSTGRES</text><text x="957" y="355" fill="#acbbff">03   /   SLACK</text></g>
+<g font-size="26" font-weight="bold"><text x="94" y="305">Refund created</text><text x="434" y="305">Over $5,000?</text><text x="957" y="212">Log refund</text><text x="957" y="398">Ask finance</text></g>
+<g font-size="23" font-weight="bold"><text x="776" y="158" fill="#ddff36">No · $5,000</text><text x="776" y="416" fill="#acbbff">Yes · $5,001</text></g>
+<circle cx="406" cy="279" r="7" fill="#939fff"/><circle cx="928" cy="186" r="7" fill="#ddff36"/><circle cx="928" cy="372" r="7" fill="#8196ff"/>
+</g></svg>
